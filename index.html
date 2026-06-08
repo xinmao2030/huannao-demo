@@ -247,13 +247,14 @@ function scr03(){
   screen.innerHTML = `
     <span class="tag">关 0-3 · 第一次拉片</span>
     <h2>逐镜看一个片段：四个问题</h2>
-    <p class="lead">先放一段你自己的或公共领域片段（建议卢米埃尔 1895《火车进站》，已进入公共领域）。</p>
+    <p class="lead">下面这段是<b>卢米埃尔兄弟 1895 年《火车进站》</b>——世界最早的电影之一，公共领域。先完整看一遍，再逐镜回答。</p>
     <div class="videoslot" id="vs">
-      <input type="file" id="vf" accept="video/*" class="hidden" onchange="loadVid(this)">
-      <div class="ph" id="vph" onclick="document.getElementById('vf').click()">
-        ▶ 点此选一段本地视频（10–20 秒）<br><span style="opacity:.7">没有也行，下面照样能完成第一次拉片</span>
-      </div>
+      <video src="assets/lumiere_train.mp4" controls playsinline preload="metadata"></video>
     </div>
+    <p class="small" style="margin:-6px 0 14px">提示：这是<b>固定机位、单一镜头、无声</b>的影片——所以"没有剪接""没有声音"本身就是重要的观察，这正是电影最初的样子。
+      <button class="nofee" style="text-align:left;width:auto;display:inline;margin:0 0 0 4px" onclick="document.getElementById('vf').click()">或换成你自己的片段 ›</button>
+      <input type="file" id="vf" accept="video/*" class="hidden" onchange="loadVid(this)">
+    </p>
     <p class="lead">不管有没有画面，跟着这<b>四问</b>，逐镜把你"看到/听到"的写下来：</p>
     <div class="four">
       <div class="step"><div class="h">① 这是什么景别？</div>
@@ -261,9 +262,9 @@ function scr03(){
       <div class="step"><div class="h">② 画面里什么在运动？</div>
         <input class="field" placeholder="是主体在动，还是镜头在动？怎么动？" oninput="chk03()"></div>
       <div class="step"><div class="h">③ 这里有什么声音？</div>
-        <input class="field" placeholder="人声 / 音响 / 环境声 / 音乐？哪怕是'安静'也是一种声音设计" oninput="chk03()"></div>
+        <input class="field" placeholder="这段是无声的——如果让你配声音，你会配什么？（火车声/人声/站台环境……）" oninput="chk03()"></div>
       <div class="step"><div class="h">④ 它和上一个镜头怎么接的？</div>
-        <input class="field" placeholder="剪接点在哪？时间、空间发生了什么变化？" oninput="chk03()"></div>
+        <input class="field" placeholder="这段只有一个镜头、没有剪接——光靠一个固定机位，它怎么把'紧张感'拍出来的？" oninput="chk03()"></div>
     </div>
     <div class="assistant">
       <div class="av">周</div>
